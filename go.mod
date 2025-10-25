@@ -1,4 +1,4 @@
-module github.com/jsirianni/zfsexporter
+module example.com/zfsexporter
 
 go 1.25.1
 
