@@ -1,0 +1,12 @@
+builds:
+  - id: zfsexporter
+    binary: zfsexporter
+    main: ./cmd/exporter
+    goos:
+      - freebsd
+    goarch:
+      - amd64
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -trimpath

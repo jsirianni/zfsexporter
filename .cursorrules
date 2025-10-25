@@ -1,0 +1,12 @@
+# Cursor Rules for ZFS Exporter Project
+
+## Makefile Maintenance
+
+When modifying the Makefile, always update the help target to reflect any new targets
+or changes to existing targets. The help target serves as the primary documentation
+for available make commands and should be kept in sync with the actual targets defined
+in the Makefile.
+
+## Go 1.24+ Tool Management
+
+This project uses Go 1.24+ tool dependencies instead of global tool installations. Tools are defined in go.mod using the `tool` directive (e.g., `tool github.com/mgechev/revive`). Tools are installed using `go get -tool <package>@version` and executed using `go tool <package>`. Do not use `go install` for project tools. The CI setup job handles tool installation, and individual jobs assume tools are available and run them directly without existence checks. This approach ensures reproducible builds and proper version management.
